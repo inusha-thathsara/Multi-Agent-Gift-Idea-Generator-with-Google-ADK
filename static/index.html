@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GiftAdvisor — Personalized AI Gift Concierge</title>
+  <meta name="description" content="Find the perfect, thoughtful gift in seconds. Intelligent gift recommendations tailored to personality, occasion, and your exact budget.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+  
+  <header class="app-header">
+    <div class="container header-container">
+      <div class="logo-area">
+        <div class="logo-badge">🎁</div>
+        <div>
+          <h1 class="logo-title">Gift<span class="gradient-text">Advisor</span></h1>
+          <p class="logo-subtitle">Your AI Personal Gift Concierge</p>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="pill-badge"><span class="pulse-dot"></span> 100% Budget Guaranteed</span>
+        <span class="pill-badge match-badge">✨ Smart Personality Matching</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Visual Progress Tracker -->
+    <section class="pipeline-tracker-section">
+      <div class="pipeline-steps-wrapper">
+        <div class="pipeline-step-node" id="node-step-1">
+          <div class="step-icon">👤</div>
+          <div class="step-info">
+            <span class="step-num">Step 1</span>
+            <span class="step-title">Profile Analysis</span>
+          </div>
+          <span class="step-status" id="status-step-1">Ready</span>
+        </div>
+        <div class="pipeline-connector" id="conn-1-2"></div>
+        <div class="pipeline-step-node" id="node-step-2">
+          <div class="step-icon">💡</div>
+          <div class="step-info">
+            <span class="step-num">Step 2</span>
+            <span class="step-title">Creative Ideas</span>
+          </div>
+          <span class="step-status" id="status-step-2">Waiting</span>
+        </div>
+        <div class="pipeline-connector" id="conn-2-3"></div>
+        <div class="pipeline-step-node" id="node-step-3">
+          <div class="step-icon">🏷️</div>
+          <div class="step-info">
+            <span class="step-num">Step 3</span>
+            <span class="step-title">Budget Match</span>
+          </div>
+          <span class="step-status" id="status-step-3">Waiting</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Grid: Input Form & Results -->
+    <div class="app-layout-grid">
+      <!-- Input Panel -->
+      <section class="glass-card input-card">
+        <div class="card-header">
+          <h2><span class="icon">✨</span> Tell Us About the Recipient</h2>
+          <p>Share a few details and let our AI concierge curate thoughtful, delightful gifts.</p>
+        </div>
+
+        <!-- Quick Persona Presets -->
+        <div class="presets-container">
+          <label class="section-label">Try an Example Profile</label>
+          <div class="preset-buttons">
+            <button type="button" class="preset-btn" id="preset-sister" onclick="loadPreset('sister')">
+              ☕ Coffee & Plants Sister
+            </button>
+            <button type="button" class="preset-btn" id="preset-tech" onclick="loadPreset('tech')">
+              🎮 Tech & Gamer Friend
+            </button>
+            <button type="button" class="preset-btn" id="preset-eco" onclick="loadPreset('eco')">
+              🌿 Minimalist Eco Mom
+            </button>
+            <button type="button" class="preset-btn" id="preset-dad" onclick="loadPreset('dad')">
+              🏕️ Outdoorsy Dad
+            </button>
+          </div>
+        </div>
+
+        <form id="gift-generator-form" onsubmit="handleFormSubmit(event)">
+          <div class="form-group">
+            <label for="recipient-input" class="form-label">
+              Who are you shopping for? (Hobbies, likes, dislikes, habits) <span class="required">*</span>
+            </label>
+            <textarea
+              id="recipient-input"
+              class="form-textarea"
+              rows="4"
+              placeholder="e.g., 29-year-old sister who loves specialty pour-over coffee, indoor plants, and cozy fiction books, but dislikes clutter, plastic trinkets, and electronics..."
+              required
+            ></textarea>
+            <span class="helper-text">💡 Mention specific hobbies, aesthetic styles, or things they'd prefer to avoid.</span>
+          </div>
+
+          <div class="form-row two-col">
+            <div class="form-group">
+              <label for="relationship-input" class="form-label">Relationship</label>
+              <select id="relationship-input" class="form-select">
+                <option value="Sister">Sister</option>
+                <option value="Brother">Brother</option>
+                <option value="Partner / Spouse">Partner / Spouse</option>
+                <option value="Best Friend" selected>Best Friend</option>
+                <option value="Mom / Mother">Mom / Mother</option>
+                <option value="Dad / Father">Dad / Father</option>
+                <option value="Coworker">Coworker</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="occasion-input" class="form-label">Occasion</label>
+              <select id="occasion-input" class="form-select">
+                <option value="Birthday" selected>Birthday</option>
+                <option value="Christmas / Holidays">Christmas / Holidays</option>
+                <option value="Housewarming">Housewarming</option>
+                <option value="Anniversary">Anniversary</option>
+                <option value="Graduation / Promotion">Graduation / Promotion</option>
+                <option value="Thank You / Just Because">Thank You / Just Because</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row two-col">
+            <div class="form-group">
+              <label for="budget-slider" class="form-label">
+                Maximum Budget: <span class="budget-display-value" id="budget-value-display">$50</span>
+              </label>
+              <input
+                type="range"
+                id="budget-slider"
+                class="form-range"
+                min="10"
+                max="500"
+                step="5"
+                value="50"
+                oninput="updateBudgetValue(this.value)"
+              >
+            </div>
+            <div class="form-group">
+              <label for="currency-input" class="form-label">Currency</label>
+              <select id="currency-input" class="form-select" onchange="updateBudgetValue(document.getElementById('budget-slider').value)">
+                <option value="USD" selected>USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="CAD">CAD (C$)</option>
+                <option value="AUD">AUD (A$)</option>
+                <option value="INR">INR (₹)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" id="generate-button" class="btn-primary">
+            <span class="btn-text">Find Perfect Gifts 🎁</span>
+            <span class="btn-icon">➔</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Output Panel -->
+      <section class="glass-card output-card">
+        <div class="results-header">
+          <div class="results-title-group">
+            <h2><span class="icon">🏆</span> Curated Gift Recommendations</h2>
+            <p>Thoughtful recommendations vetted strictly within your budget limit.</p>
+          </div>
+          <div class="results-actions-wrapper">
+            <div class="export-toolbar hidden" id="export-toolbar">
+              <button type="button" class="export-btn" id="btn-copy" onclick="copyResultsToClipboard()" title="Copy to clipboard">
+                <span>📋</span> Copy
+              </button>
+              <button type="button" class="export-btn" id="btn-export-md" onclick="exportResultsAsMarkdown()" title="Download as Markdown file">
+                <span>📥</span> Markdown
+              </button>
+              <button type="button" class="export-btn" id="btn-export-json" onclick="exportResultsAsJSON()" title="Download raw JSON data">
+                <span>💾</span> JSON
+              </button>
+              <button type="button" class="export-btn" id="btn-print" onclick="window.print()" title="Print or save as PDF">
+                <span>🖨️</span> Print
+              </button>
+            </div>
+            <div class="tabs-nav" id="results-tabs-nav">
+              <button class="tab-btn active" id="tab-btn-final" onclick="switchTab('final')">🏆 Top Picks</button>
+              <button class="tab-btn" id="tab-btn-ideas" onclick="switchTab('ideas')">💡 All Ideas</button>
+              <button class="tab-btn" id="tab-btn-profile" onclick="switchTab('profile')">👤 Profile Insights</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Toast notification element -->
+        <div id="toast-notification" class="toast hidden"></div>
+
+        <!-- Initial Placeholder State -->
+        <div id="empty-state" class="state-placeholder">
+          <div class="placeholder-icon">🪄</div>
+          <h3>Ready to discover thoughtful gifts</h3>
+          <p>Select an example profile or describe your recipient on the left, set your budget limit, and click <strong>Find Perfect Gifts</strong>.</p>
+        </div>
+
+        <!-- Loading / Progress State -->
+        <div id="loading-state" class="state-placeholder hidden">
+          <div class="loader-spinner"></div>
+          <h3 id="loading-step-title">Finding the best gifts...</h3>
+          <p id="loading-step-desc">Analyzing personality traits, hobbies, and preferences.</p>
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="pipeline-progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- Results Views -->
+        <div id="results-view" class="results-view hidden">
+          <!-- Final Curated Report Tab -->
+          <div id="tab-content-final" class="tab-pane active">
+            <div class="markdown-content" id="final-report-content"></div>
+          </div>
+
+          <!-- Candidate Ideas Tab -->
+          <div id="tab-content-ideas" class="tab-pane hidden">
+            <div class="markdown-content" id="candidate-ideas-content"></div>
+          </div>
+
+          <!-- Profile Analysis Tab -->
+          <div id="tab-content-profile" class="tab-pane hidden">
+            <div class="markdown-content" id="profile-analysis-content"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container footer-container">
+      <p>GiftAdvisor — Finding thoughtful, budget-friendly gifts made effortless ✨</p>
+      <div class="footer-links">
+        <span>Curated with Care</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
