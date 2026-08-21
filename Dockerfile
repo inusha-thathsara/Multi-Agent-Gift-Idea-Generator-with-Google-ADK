@@ -4,7 +4,8 @@ FROM python:3.12-slim
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PORT=8080 \
-    DEFAULT_MODEL=gemini-3.1-flash-lite
+    DEFAULT_MODEL=gemini-3.1-flash-lite \
+    GOOGLE_GENAI_USE_VERTEXAI=false
 
 WORKDIR /app
 
